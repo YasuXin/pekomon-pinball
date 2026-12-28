@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="apple-touch-icon" type="image/png" href="/public/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ぺこもんピンボール</title>
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/pekomon_style.css">
+    <script type="module" src="/src/elements.js"></script>
+    <script type="module" src="/src/audio.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div id="score-parent">
+      <div id="score-child">
+        <span>SCORE　:　</span>
+        <span id="score">00000000</span>
+      </div>
+    </div>
+    <div id="target-buttons">
+      <div id="target-button-orange" class="_target_button"></div>
+      <div id="target-button-gray" class="_target_button"></div>
+      <div id="target-button-red" class="_target_button"></div>
+    </div>
+    <div id="life-parent">
+      <button id="pekomon-reload-button">
+        <img src="/pekomon.png" alt="残機" id="pekomon-life-img">
+      </button>
+
+      <div id="life-child">
+        <span>　x　</span>
+        <span id="life">5</span>
+      </div>
+    </div>
+    <div id="camera-buttons">
+      <button id="camera-arrow-button">&#x25B6;</button>
+      <div id="camera-button-parent">
+        <button id="camera-button1" class="_camera_button">視点1</button>
+        <button id="camera-button2" class="_camera_button">視点2</button>
+        <button id="camera-button3" class="_camera_button">視点3</button>
+        <button id="auto-camera-button1" class="_camera_button">オート1</button>
+        <button id="auto-camera-button2" class="_camera_button">オート2</button>
+      </div>
+    </div>
+    <div id="tablet-touch-flipper-buttons" class="_tablet_touch_buttons">
+      <button id="flipper-button" class="_tablet_touch_button">
+        <img src="/flipper.png" alt="F">
+      </button>
+    </div>
+    <div id="tablet-touch-plunger-buttons" class="_tablet_touch_buttons">
+      <button id="plunger-button" class="_tablet_touch_button">
+        <img src="/explosion.png" alt="E">
+      </button>
+    </div>
+
+    <div id="title-background" class="_background">
+      <div id="title-parent" class="_card_container">
+        <div id="title-child">
+          <h1 id="title">
+            <span class="_title_letter">ぺ</span>
+            <span class="_title_letter">こ</span>
+            <span class="_title_letter">も</span>
+            <span class="_title_letter">ん</span>
+            <span class="_title_letter">ピ</span>
+            <span class="_title_letter">ン</span>
+            <span class="_title_letter">ボ</span>
+            <span class="_title_letter">ー</span>
+            <span class="_title_letter">ル</span>
+          </h1>
+          <div id="guide-parent">
+            <img id="guide-fukidashi" src="/fukidashi.png" alt="あそびかた">
+            <div id="pekomon-container" class="container">
+              <div class="right-ear ear"></div>
+              <div class="left-ear ear"></div>
+
+              <div id="pekomon-body" class="body"></div>
+
+              <div class="right-carot carot">
+                <div class="right-carot-green1 green"></div>
+                <div class="right-carot-green2 green"></div>
+                <div class="right-carot-green3 green"></div>
+                <div class="right-orange orange"></div>
+              </div>
+
+              <div class="left-carot carot">
+                <div class="left-carot-green1 green"></div>
+                <div class="left-carot-green2 green"></div>
+                <div class="left-carot-green3 green"></div>
+                <div class="left-orange orange"></div>
+              </div>
+
+              <div class="mouth"></div>
+              <div class="mouth2"></div>
+              <div class="mouth3"></div>
+              <div class="mouth4"></div>
+
+              <div class="right-eye eye"></div>
+              <div class="left-eye eye"></div>
+              <div class="right-eye-highlight highlight"></div>
+              <div class="left-eye-highlight highlight"></div>
+
+              <div id="pekomon-touch" class="pekomon-touch touch"></div>
+
+            </div>
+          </div>
+
+          <div id="auth-free-box" class="_hidden _fadein">
+            <div id="auth-free-buttons">
+              <button id="signup-button" class="_blue_button">アカウントをつくる</button>
+              <button id="login-button" class="_blue_button">ログイン</button>
+            </div>
+            <p>アカウントを作ると、"きろく"がつけられます</p>
+          </div>
+
+          <div id="auth-box" class="_hidden _fadein">
+            <div>あんたのなまえ　：　<span id="user-name" class="_user_name"></span></div>
+            <div id="auth-buttons">
+              <button id="history-button" class="_blue_button">きろく</button>
+              <button id="logout-button" class="_red_button">ログアウト</button>
+            </div>
+
+          </div>
+
+          <div id="start-buttons">
+            <div id="play-title-absolute">
+              <h1 id="play-title">あそぶ</h1>
+            </div>
+            <div class="_start_button_parent">
+              <button id="start-button" class="_blue_button _start_button _disabled" disabled>むずかしいモード</button>
+              <div class="_mode_guide">・・・Lifeは4，一度押したスイッチを再び押すと、スイッチがオフになります。</div>
+            </div>
+            <div class="_start_button_parent">
+              <button id="easy-start-button" class="_blue_button _start_button _disabled" disabled>かんたんモード</button>
+              <div class="_mode_guide">・・・Lifeは9，一度押したスイッチを再び押しても、スイッチがオフになりません。</div>
+            </div>
+            <div class="_start_button_parent">
+              <button id="wacha-start-button" class="_blue_button _start_button _disabled" disabled>わちゃわちゃモード</button>
+              <div class="_mode_guide">・・・Lifeは39、一度に複数のぺこもんを発射できます。それ以外はかんたんモードと同じです。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="history-container" class="_fadein _hidden">
+        <button id="history-close-button" class=" _blue_button _blue_button_m">閉じる</button>
+        <div id="history-box">
+          <div class="_history_box">
+            <div>あんたのなまえ　：　<span id="history-user-name" class="_user_name"></span></div>
+          </div>
+          <div id="difficult-box" class="_history_box">
+            <h2>むずかしいモード</h2>
+            <table class="_history_table">
+              <thead>
+              <tr>
+                <th>順位</th>
+                <th>スコア</th>
+                <th>日時</th>
+              </tr>
+              </thead>
+              <tbody id="difficult-tbody">
+
+              </tbody>
+            </table>
+          </div>
+          <div id="easy-box" class="_history_box">
+            <h2>かんたんモード</h2>
+            <table class="_history_table">
+              <thead>
+              <tr>
+                <th>順位</th>
+                <th>スコア</th>
+                <th>日時</th>
+              </tr>
+              </thead>
+              <tbody id="easy-tbody"></tbody>
+            </table>
+          </div>
+          <div id="wacha-box" class="_history_box">
+            <h2>わちゃわちゃモード</h2>
+            <table class="_history_table">
+              <thead>
+              <tr>
+                <th>順位</th>
+                <th>スコア</th>
+                <th>日時</th>
+              </tr>
+              </thead>
+              <tbody id="wacha-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="history-update-buttons">
+            <button id="update-name-button" class="_blue_button">なまえを変更</button>
+            <button id="update-password-button" class="_blue_button">パスワード変更</button>
+          </div>
+
+          <div id="history-delete-buttons">
+            <button id="delete-history-button" class="_red_button">きろくを消す</button>
+            <button id="delete-account-button" class="_red_button">退会</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="guide-container" class="_fadein _hidden">
+        <button id="guide-close-button" class=" _blue_button _blue_button_m">閉じる</button>
+        <div id="guide-box">
+          <h1>あそびかた</h1>
+          <div id="guide1" class="_guide_box_child">
+            <p>
+              ぺこもんを発射して得点を稼ぐゲームです。
+            </p>
+            <p>
+              台上の特定のオブジェクトに衝突すると、得点が加算されていきます。
+            </p>
+            <p>
+              台上の3つのスイッチをすべて押すと、どこかに隠し通路が出現します。
+            </p>
+            <p>
+              ぺこもんが台の下側から飛び出すとライフが1つ減り、ライフが0になるとゲームオーバーになります。
+            </p>
+          </div>
+          <h1>操作説明</h1>
+          <div id="guide2" class="_guide_box_child">
+            <table id="control-guide-table">
+              <tbody>
+              <tr class="_control_guide">
+                <th>
+                  Spaceキー　or　下キー
+                </th>
+                <td>
+                  長押しして右下のバズーカ（プランジャー）のパワーをため、キーを離すとぺこもんを発射します。パワーが大きいほど、発射時のぺこもんの速度が上がります。
+                </td>
+              </tr>
+              <tr class="_control_guide">
+                <th>
+                  右キー
+                </th>
+                <td>
+                  右フリッパーを持ち上げます。
+                </td>
+              </tr>
+              <tr class="_control_guide">
+                <th>
+                  左キー
+                </th>
+                <td>
+                  左フリッパーを持ち上げます。
+                </td>
+              </tr>
+              <tr class="_control_guide">
+                <th>
+                  左クリック
+                </th>
+                <td>
+                  左クリック + ドラッグで、カメラの位置を移動させます。
+                </td>
+              </tr>
+              <tr class="_control_guide">
+                <th>
+                  右クリック
+                </th>
+                <td>
+                  右クリック + ドラッグで、カメラの視点を移動させます。
+                </td>
+              </tr>
+              <tr class="_control_guide">
+                <th>
+                  ホイール
+                </th>
+                <td>
+                  ホイールでカメラを拡大縮小します。
+                </td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          <h1>画面説明</h1>
+          <div id="guide3" class="_guide_box_child">
+            <div id="screenshot-img-parent">
+              <img src="/screenshot2.jpg" alt="screenshot" id="screenshot1">
+              <img src="/screenshot4.jpg" alt="screenshot" id="screenshot4">
+            </div>
+            <div>
+              <ol>
+                <li><p>現在のスコア</p></li>
+                <li><p>押されたスイッチが表示されます</p></li>
+                <li><p>
+                  ぺこもんの残機。また、クリック・タッチすると現在台上にいるぺこもんを削除して新しいぺこもんをリロードします（わちゃわちゃモードでは使用できません）。
+                </p></li>
+                <li>
+                  <p>
+                    カメラの視点を切り替えるスイッチ。オートモードでは、カメラがぺこもんの動きを追いかけます（わちゃわちゃモードでは使用できません）。
+                  </p>
+                </li>
+                <li>
+                  <p>両フリッパーを持ち上げるスイッチ（左キー・右キーを同時押しした時と同様の動きです）。</p>
+                </li>
+                <li>
+                  <p>
+                    長押しして右下のバズーカ（プランジャー）のパワーをため、キーを離すとぺこもんを発射します。パワーが大きいほど、発射時のぺこもんの速度が上がります（Spaceキー、あるいは下キーを押したときと同様の動きです）。
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
+          <h1>ゲーム盤説明</h1>
+          <div id="guide4" class="_guide_box_child">
+            <div id="game-bord-img-parent">
+              <img src="/screenshot3.jpg" alt="game_bord" id="screenshot2">
+            </div>
+            <div>
+              <ol>
+                <li><p>赤スイッチ</p></li>
+                <li><p>グレースイッチ</p></li>
+                <li><p>オレンジスイッチ</p></li>
+                <li><p>赤い壁は高反発壁</p></li>
+                <li><p>ポップバンパー</p></li>
+                <li><p>矢印の方向にぺこもんを加速させたり、移動方向を強制させたりします。</p></li>
+                <li><p>スリングショット</p></li>
+                <li><p>フリッパー</p></li>
+                <li><p>ぺこもん</p></li>
+                <li><p>バズーカ（プランジャー）</p></li>
+              </ol>
+            </div>
+          </div>
+          <h1>モードについて</h1>
+          <div id="guide5" class="_guide_box_child">
+            <table>
+              <tbody>
+              <tr class="_control_guide">
+                <th>むずかしいモード</th>
+                <td>Lifeは4，一度押したスイッチを再び押すと、スイッチがオフになります。</td>
+              </tr>
+              <tr class="_control_guide">
+                <th>かんたんモード</th>
+                <td>Lifeは9，一度押したスイッチを再び押しても、スイッチがオフになりません。</td>
+              </tr>
+              <tr class="_control_guide">
+                <th>わちゃわちゃモード</th>
+                <td>Lifeは39、一度に複数のぺこもんを発射できます。それ以外はかんたんモードと同じです。</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          <h1>アカウント</h1>
+          <div id="guide6" class="_guide_box_child">
+            <p>なまえは、　"設定した名前 @ 識別子"　で表示されます。なまえは、きろく画面からいつでも変更できます。識別子は変更できません。</p>
+            <p>アカウントを作ると、ゲームで獲得したスコアを記録できます。</p>
+            <p>ゲーム終了後のリザルト画面で結果を保存し、全ユーザー内の順位を表示します。</p>
+            <p>また、ログイン中ならトップ画面から「きろく」ボタンを押すことで、自分の過去のリザルトを確認できます</p>
+          </div>
+          <h1>その他</h1>
+          <div id="guide7" class="_guide_box_child">
+            <p>このゲームは、個人が開発したファンゲームで、ホロライブ公式とは関係ありません。</p>
+            <p>使用した素材：</p>
+            <ul>
+              <li>効果音ラボ様　：　<a href="https://soundeffect-lab.info/" target="_blank">https://soundeffect-lab.info/</a></li>
+              <li>甘茶の音楽工房様　：　<a href="https://amachamusic.chagasi.com/index.html" target="_blank">https://amachamusic.chagasi.com/index.html</a></li>
+            </ul>
+            <div>
+              <img src="/pekomon_l1.png" alt="pekomon_l1" width="200">
+              <img src="/pekomon_l2.png" alt="pekomon_l2" width="200">
+              <img src="/pekomon_l3.png" alt="pekomon_l3" width="200">
+              <img src="/pekomon_l4.png" alt="pekomon_l4" width="200">
+              <img src="/pekomon_l5.png" alt="pekomon_l5" width="200">
+            </div>
+            <p>フロントエンド</p>
+            <ul>
+              <li>ビルドツール　：　vite</li>
+              <li>3Dグラフィックライブラリ　：　Three.js</li>
+              <li>物理エンジン　：　Rapier</li>
+            </ul>
+            <p>バックエンド</p>
+            <ul>
+              <li>使用言語　：　Rust</li>
+              <li>Webフレームワーク　：　axum</li>
+            </ul>
+
+          </div>
+          <h1>リンク</h1>
+          <div id="guide8" class="_guide_box_child">
+            <div>
+              <a href="https://pekomon-pinball-models.netlify.app/" target="_blank">このゲームで使用した3Dモデル　：　https://pekomon-pinball-models.netlify.app/</a>
+            </div>
+            <h2>作者のほかの作品</h2>
+            <table id="link-table">
+              <tbody>
+              <tr>
+                <th colspan="3">
+                  SSRB大戦争
+                </th>
+              </tr>
+              <tr class="_link_table_narrow">
+                <td>
+                  <a href="https://ssrb-daibakuha-web.netlify.app/" target="_blank">https://ssrb-daibakuha-web.netlify.app/</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="_link_table_wide">
+                  <a href="https://ssrb-daibakuha-web.netlify.app/" target="_blank">https://ssrb-daibakuha-web.netlify.app/</a>
+                </td>
+                <td class="_link_guide">
+                  <p>SSRBをつなげて、爆破して得点を稼ぐゲームです。</p>
+                </td>
+                <td>
+                  <img src="/screenshot5.jpg" class="_link_img" alt="ssrb-daibakuha">
+                </td>
+              </tr>
+              <tr>
+                <th colspan="3">
+                  SSRB大戦争モバイル版（非推奨）
+                </th>
+              </tr>
+              <tr class="_link_table_narrow">
+                <td>
+                  <a href="https://ssrb-daibakuha-mbl.netlify.app/" target="_blank">https://ssrb-daibakuha-mbl.netlify.app/</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="_link_table_wide">
+                  <a href="https://ssrb-daibakuha-mbl.netlify.app/" target="_blank">https://ssrb-daibakuha-mbl.netlify.app/</a>
+                </td>
+                <td class="_link_guide">
+                  <p>SSRBをつなげて、爆破して得点を稼ぐゲームです。ブラウザの使用上、うまく動作しないことがあるので注意。</p>
+                </td>
+                <td>
+                  <img src="/screenshot6.jpg" class="_link_img _link_img_mbl" alt="ssrb-daibakuha-mbl">
+                </td>
+              </tr>
+              <tr>
+                <th colspan="3">
+                  おかにゃんを流行らせろ！
+                </th>
+              </tr>
+              <tr class="_link_table_narrow">
+                <td>
+                  <a href="https://okanyanwohayarasero.netlify.app/" target="_blank">https://okanyanwohayarasero.netlify.app/</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="_link_table_wide">
+                  <a href="https://okanyanwohayarasero.netlify.app/" target="_blank">https://okanyanwohayarasero.netlify.app/</a>
+                </td>
+                <td class="_link_guide">
+                  <p>おかにゃんを操作して得点を稼ぐゲームです。ロードに少し時間がかかります。</p>
+                </td>
+                <td>
+                  <img src="/screenshot7.jpg" class="_link_img" alt="okahaya">
+                </td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="auth-background" class="_background _hidden _fadein">
+      <div id="signup-container" class="_auth_card_container _hidden">
+        <div id="signup-box" class="_auth_box">
+          <button id="signup-close-button" class="_blue_button _blue_button_m">閉じる</button>
+          <form id="signup-form">
+            <h2>とうろく</h2>
+            <div id="signup-400-error" class="_form_error _hidden">バリデーションエラー。なまえとパスワードを確認してください</div>
+            <div id="signup-409-error" class="_form_error _hidden">そのなまえは別の人が使っています。別のなまえにしてください</div>
+            <div id="signup-error" class="_form_error _hidden">予期せぬエラーが発生しました。時間をおいてから再度送信してください。</div>
+            <div><label for="signup-name">なまえ：</label></div>
+            <div><input type="text" id="signup-name" name="signup-name" placeholder="1～8文字" required></div>
+            <div><label for="signup-password">パスワード：</label></div>
+            <div><input type="password" id="signup-password" name="signup-password" placeholder="4～20文字、大文字、小文字、数字を1字以上" required></div>
+            <div><small>なまえとパスワードはメモしておいてね！</small></div>
+            <button id="signup-submit-button" type="submit" class="_auth_submit_button _blue_button _blue_button_m _disabled" disabled>そうしん</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="login-container" class="_auth_card_container _hidden">
+        <div id="login-box" class="_auth_box">
+          <button id="login-close-button" class="_blue_button _blue_button_m">閉じる</button>
+          <form id="login-form">
+            <h2>ログイン</h2>
+            <div id="login-400-error" class="_form_error _hidden">なまえ、またはパスワードが間違っています</div>
+            <div id="login-error" class="_form_error _hidden">予期せぬエラーが発生しました。時間をおいてから再度送信してください。</div>
+            <div><label for="login-name">なまえ：</label></div>
+            <div><input type="text" id="login-name" name="login-name" placeholder="1～8文字" required></div>
+            <div><label for="login-password">パスワード：</label></div>
+            <div><input type="password" id="login-password" name="login-password" placeholder="4～20文字、大文字、小文字、数字を1字以上" required></div>
+            <button id="login-submit-button" type="submit" class="_auth_submit_button _blue_button _blue_button_m _disabled" disabled>そうしん</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="update-name-container" class="_auth_card_container _hidden">
+        <div id="update-name-box" class="_auth_box">
+          <button id="update-name-close-button" class="_blue_button _blue_button_m">閉じる</button>
+          <form id="update-name-form">
+            <h2>なまえを変更</h2>
+            <div id="update-name-409-error" class="_form_error _hidden">そのなまえは別の人が使っています。別のなまえにしてください</div>
+            <div id="update-name-400-error" class="_form_error _hidden">なまえのバリデーションエラー</div>
+            <div id="update-name-error" class="_form_error _hidden">予期せぬエラーが発生しました。時間をおいてから再度送信してください。</div>
+            <div><label for="update-name-name">なまえ：</label></div>
+            <div><input type="text" id="update-name-name" name="update-name-name" placeholder="1～8文字" required></div>
+            <div><small>あたらしいなまえはメモしておいてね！</small></div>
+            <button id="update-name-submit-button" type="submit" class="_auth_submit_button _blue_button _blue_button_m _disabled" disabled>そうしん</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="update-password-container" class="_auth_card_container _hidden">
+        <div id="update-password-box" class="_auth_box">
+          <button id="update-password-close-button" class="_blue_button _blue_button_m">閉じる</button>
+          <form id="update-password-form">
+            <h2>パスワードを変更</h2>
+            <div id="update-password-400-error" class="_form_error _hidden">パスワードが間違っています</div>
+            <div id="update-password-error" class="_form_error _hidden">予期せぬエラーが発生しました。時間をおいてから再度送信してください。</div>
+            <div><label for="update-old-password">現在のパスワード：</label></div>
+            <div><input type="password" id="update-old-password" name="update-old-password" placeholder="4～20文字、大文字、小文字、数字を1字以上" required></div>
+            <div><label for="update-new-password">新しいパスワード：</label></div>
+            <div><input type="password" id="update-new-password" name="update-new-password" placeholder="4～20文字、大文字、小文字、数字を1字以上" required></div>
+            <div><small>あたらしいパスワードはメモしておいてね！</small></div>
+            <button id="update-password-submit-button" type="submit" class="_auth_submit_button _blue_button _blue_button_m _disabled" disabled>そうしん</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="delete-history-container" class="_auth_card_container _hidden">
+        <div id="delete-history-box" class="_auth_box">
+          <form id="delete-history-form">
+            <h2>！本当にいいですか？</h2>
+            <div id="delete-history-error" class="_form_error _hidden">予期せぬエラーが発生しました。時間をおいてから再度送信してください。</div>
+            <button id="delete-history-close-button" class="_auth_submit_button _blue_button _blue_button_m">戻る</button>
+            <button id="delete-history-submit-button" type="submit" class="_auth_submit_button _red_button _red_button_m">きろくを消す</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="delete-account-container" class="_auth_card_container _hidden">
+        <div id="delete-account-box" class="_auth_box">
+          <form id="delete-account-form">
+            <h2>！本当にいいですか？</h2>
+            <div id="delete-account-error" class="_form_error _hidden">予期せぬエラーが発生しました。時間をおいてから再度送信してください。</div>
+            <button id="delete-account-close-button" class="_auth_submit_button _blue_button _blue_button_m">戻る</button>
+            <button id="delete-account-submit-button" type="submit" class="_auth_submit_button _red_button _red_button_m">アカウントを消す</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="result-background" class="_background _hidden">
+      <div id="result-container" class="_card_container">
+        <div id="result-box">
+          <h2>結果発表！</h2>
+          <div id="result-parent">
+
+            <div id="result-child">
+              <div id="result-mode">
+                <span id="result-difficult-mode">むずかしいモード</span>
+                <span id="result-easy-mode" class="_hidden">かんたんモード</span>
+                <span id="result-wacha-mode" class="_hidden">わちゃわちゃモード</span>
+              </div>
+              <div id="result-score-parent">
+                <span>スコア　:　</span>
+                <span id="result-score"></span>
+              </div>
+            </div>
+
+            <div id="ranking-img-parent">
+              <img src="/pekomon_l5.png" alt="pekomon_l6" id="ranking-img">
+            </div>
+          </div>
+
+          <div id="result-not-auth" class="_hidden">
+            <div id="result-not-auth-buttons">
+              <button id="result-signup-button" class="_blue_button">アカウントを作る</button>
+              <button id="result-login-button" class="_blue_button">ログイン</button>
+            </div>
+            <p>アカウントを作ると、ランキングに登録できます</p>
+          </div>
+
+          <div id="result-zero-score" class="_hidden">
+            <div>スコアが　0　の場合は登録されません</div>
+          </div>
+
+          <div id="result-post-error" class="_hidden">
+            <div>予期せぬエラーが発生しました</div>
+          </div>
+
+          <div id="result-auth" class="_hidden _fadein">
+            <div id="result-ranking-parent">
+              <div>あんたは世界</div>
+              <div>
+                <span id="result-your-ranking">?</span><span>位</span>
+              </div>
+            </div>
+
+            <div>あんた　：　<span id="result-user-name" class="_user_name"></span></div>
+            <div id="result-top10-title">世界の猛者たち　TOP10</div>
+            <table id="result-ranking-table">
+
+              <thead>
+              <tr>
+                <th>順位</th>
+                <th>なまえ</th>
+                <th>スコア</th>
+              </tr>
+              </thead>
+              <tbody id="result-ranking-tbody">
+
+              </tbody>
+            </table>
+
+          </div>
+
+          <div id="result-back-title-parent">
+            <button id="result-back-title-button" class="_ranking_button _blue_button _blue_button_m">タイトルに戻る</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div id="header-space"></div>
+    <div id="loading-background" class="_hidden">
+      <div id="loading-text">ちょっとまってね！</div>
+    </div>
+
+  </body>
+
+  <script type="module" src="/src/pekomon_script.js"></script>
+</html>

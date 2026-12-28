@@ -1,0 +1,648 @@
+:root {
+  --width: 200px;
+  --height: 200px;
+  @media(max-width: 768px) {
+    --width: 120px;
+    --height: 120px;
+  }
+}
+
+#pekomon-container {
+  width: var(--width);
+  height: var(--height);
+  position: relative;
+}
+
+#pekomon-container .ear {
+  width: calc(var(--width) / 8);
+  height: calc(var(--height) / 2.8);
+  background-color: white;
+  position: absolute;
+  top: calc(var(--height) / 8);
+  border-radius: 50%;
+  border: 1px solid black;
+  box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+#pekomon-container .right-ear {
+  left: calc(var(--width) / (10 / 3));
+  transform: rotate(-20deg);
+  transform-origin: center bottom;
+  animation: idleRightEar 2s infinite;
+}
+
+#pekomon-container .right-ear.like {
+  animation: likeRightEar 1s forwards;
+}
+
+@keyframes idleRightEar {
+  0% {transform: rotate(-20deg);}
+  40% {
+    transform: rotate(-25deg) translateY(-4.8%);
+    transform-origin: center bottom;
+  }
+  90% {transform: rotate(-20deg);}
+}
+
+@keyframes likeRightEar {
+  0% {transform: rotate(-20deg);}
+  100% {
+    transform: rotate(0) translateY(-4.8%);
+    transform-origin: center bottom;
+  }
+}
+
+#pekomon-container .left-ear {
+  left: calc(var(--width) / 1.739);
+  transform: rotate(20deg);
+  transform-origin: center bottom;
+  animation: idleLeftEar 8s infinite;
+}
+
+#pekomon-container .left-ear.like {
+  animation: likeLeftEar 1s forwards;
+}
+
+@keyframes idleLeftEar {
+  0% {transform: rotate(20deg);}
+  10% {
+    transform: rotate(25deg) translateY(-4.8%);
+    transform-origin: center bottom;
+  }
+  22% {transform: rotate(20deg);}
+  25% {transform: rotate(20deg);}
+  35% {
+    transform: rotate(25deg) translateY(-4.8%);
+    transform-origin: center bottom;
+  }
+  47% {transform: rotate(20deg);}
+  50% {transform: rotate(20deg);}
+  60% {
+    transform: rotate(25deg) translateY(-4.8%);
+    transform-origin: center bottom;
+  }
+  72% {transform: rotate(20deg);}
+  75% {transform: rotate(20deg);}
+  85% {
+    transform: rotate(25deg) translateY(-4.8%);
+    transform-origin: center bottom;
+  }
+  97% {transform: rotate(20deg);}
+  97.5% {
+    transform: rotate(23deg);
+    transform-origin: center bottom;
+  }
+  98% {
+    transform: rotate(20deg);
+    transform-origin: center bottom;
+  }
+  98.5% {
+    transform: rotate(22deg);
+    transform-origin: center bottom;
+  }
+  99% {
+    transform: rotate(20deg);
+    transform-origin: center bottom;
+  }
+}
+
+@keyframes likeLeftEar {
+  0% {transform: rotate(20deg);
+  }
+  100% {
+    transform: rotate(40deg) translateY(9.6%);
+    transform-origin: center bottom;
+  }
+}
+
+#pekomon-container .body {
+  width: calc(var(--width) / 2);
+  height: calc(var(--height) / 2.5);
+  background-color: white;
+  position: absolute;
+  top: calc(var(--height) / (8 / 3));
+  left: calc(var(--width) / 4);
+  border-radius: 50% 50% 50% 50% / 50% 50% 43% 43%;
+  animation: idleBody 2s infinite;
+  border: 1px solid black;
+  box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+#pekomon-container .body.like {
+  animation: likeBody 1s forwards
+}
+
+@keyframes idleBody {
+  0% {
+    transform: scale(1, 1);
+    transform-origin: center bottom;
+  }
+  40% {
+    transform: scale(0.95, 1.05);
+    transform-origin: center bottom;
+  }
+  90% {
+    transform: scale(1, 1);
+    transform-origin: center bottom;
+  }
+}
+
+@keyframes likeBody {
+  0% {
+    transform: scale(1, 1);
+    transform-origin: center bottom;
+  }
+  100% {
+    transform: scale(0.95, 1.05);
+    transform-origin: center bottom;
+  }
+}
+
+#pekomon-container .carot {
+  width: calc(var(--width) / 5);
+  height: calc(var(--height) / 10);
+  position: absolute;
+  top: calc(var(--height) / 2.58);
+}
+
+#pekomon-container .orange {
+  width: calc(var(--width) / 5);
+  height: calc(var(--height) / 10);
+  background-color: orange;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 2px solid rgb(220, 150, 0);
+}
+
+#pekomon-container .green {
+  background-color: rgb(0, 220, 0);
+  position: absolute;
+  border: 1px solid rgb(0, 150, 0);
+  height: calc(var(--height) / 20);
+}
+
+#pekomon-container .right-carot {
+  left: calc(var(--height) / 4);
+  transform: rotate(-20deg);
+  transform-origin: bottom left;
+  animation: idleRightCarot 2s infinite;
+}
+
+#pekomon-container .right-carot.like {
+  animation: likeRightCarot 1s forwards;
+}
+
+#pekomon-container .right-orange {
+  border-radius: 20% 50% 50% 20% / 40% 50% 50% 40%;
+}
+
+#pekomon-container .right-carot-green1 {
+  width: calc(var(--width) / (50 / 3));
+  top: calc(var(--height) / 200);
+  left: calc(var(--width) / -25);
+  border-radius: 30% 10% 10% 30% / 50% 50% 50% 50%;
+  transform: rotate(20deg);
+}
+
+#pekomon-container .right-carot-green2 {
+  width: calc(var(--width) / (50 / 3));
+  top: calc(var(--height) / 20);
+  left: calc(var(--width) / -25);
+  border-radius: 30% 10% 10% 30% / 50% 50% 50% 50%;
+  transform: rotate(-20deg);
+}
+
+#pekomon-container .right-carot-green3 {
+  width: calc(var(--width) / 10);
+  top: calc(var(--height) / (100 / 3));
+  left: calc(var(--width) / -20);
+  border-radius: 20% 50% 50% 20% / 50% 50% 50% 50%;
+}
+
+@keyframes idleRightCarot {
+  0% {
+    transform: rotate(-20deg);
+    transform-origin: bottom left;
+  }
+  40% {
+    transform: rotate(-30deg) translateX(-2.5%);
+    transform-origin: bottom left;
+  }
+  90% {
+    transform: rotate(-20deg);
+    transform-origin: bottom left;
+  }
+}
+
+@keyframes likeRightCarot {
+  0% {
+    transform: rotate(-20deg);
+    transform-origin: bottom left;
+  }
+  100% {
+    transform: rotate(-30deg) translate(15%, -10%);
+    transform-origin: bottom left;
+  }
+}
+
+#pekomon-container .left-carot {
+  left: calc(var(--width) / 1.815);
+  transform: rotate(20deg);
+  transform-origin: bottom right;
+  animation: idleLeftCarot 2s infinite;
+}
+
+#pekomon-container .left-carot.like {
+  animation: likeLeftCarot 1s forwards;
+}
+
+#pekomon-container .left-orange {
+  border-radius: 50% 20% 20% 50% / 50% 40% 40% 50%;
+}
+
+#pekomon-container .left-carot-green1 {
+  width: calc(var(--width) / (50 / 3));
+  top: calc(var(--height) / 200);
+  left: calc(var(--width) / (50 / 9));
+  border-radius: 10% 30% 30% 10% / 50% 50% 50% 50%;
+  transform: rotate(-20deg);
+}
+
+#pekomon-container .left-carot-green2 {
+  width: calc(var(--width) / (50 / 3));
+  top: calc(var(--height) / 20);
+  left: calc(var(--width) / (50 / 9));
+  border-radius: 10% 30% 30% 10% / 50% 50% 50% 50%;
+  transform: rotate(20deg);
+}
+
+#pekomon-container .left-carot-green3 {
+  width: calc(var(--width) / 10);
+  top: calc(var(--height) / (100 / 3));
+  left: calc(var(--width) / 6.5);
+  border-radius: 50% 20% 20% 50% / 50% 50% 50% 50%;
+}
+
+@keyframes idleLeftCarot {
+  0% {
+    transform: rotate(20deg);
+    transform-origin: bottom right;
+  }
+  40% {
+    transform: rotate(30deg) translateX(2.5%);
+    transform-origin: bottom right;
+  }
+  90% {
+    transform: rotate(20deg);
+    transform-origin: bottom right;
+  }
+}
+
+@keyframes likeLeftCarot {
+  0% {
+    transform: rotate(20deg);
+    transform-origin: bottom right;
+  }
+  100% {
+    transform: rotate(30deg) translateX(2.5%);
+    transform-origin: bottom right;
+  }
+}
+
+#pekomon-container .eye {
+  width: calc(var(--width) / 25);
+  height: calc(var(--height) / 10);
+  background-color: black;
+  position: absolute;
+  top: calc(var(--height) / 2);
+  border-radius: 46% 46% 46% 46% / 50% 50% 43% 43%;
+  animation: idleEyes 8s infinite;
+}
+
+#pekomon-container .eye.like {
+  animation: likeEyes 1s forwards;
+}
+
+#pekomon-container .right-eye {
+  left: calc(var(--width) / 2 - var(--width) / 8);
+}
+
+#pekomon-container .left-eye {
+  left: calc(var(--width) / 2 + var(--width) / 8 - var(--width) / 25);
+}
+
+@keyframes idleEyes {
+  0% {transform: translateY(0);}
+  10% {
+    transform: translateY(-10%);
+    transform-origin: center top;
+  }
+  22% {transform: translateY(0);}
+  25% {transform: translateY(0);}
+  35% {
+    transform: translateY(-10%);
+    transform-origin: center top;
+  }
+  47% {transform: translateY(0);}
+  50% {transform: translateY(0);}
+  60% {
+    transform: translateY(-10%);
+    transform-origin: center top;
+  }
+  72% {transform: translateY(0);}
+  72.5% {
+    transform-origin: center bottom;
+    transform: translateY(0) scale(1, 0.05);
+  }
+  73% {transform: translateY(0) scale(1, 1);}
+  74% {transform: translateY(0) scale(1, 0.05);}
+  75% {transform: translateY(0) scale(1, 1);}
+  85% {
+    transform: translateY(-10%);
+    transform-origin: center top;
+  }
+  97% {transform: translateY(0);}
+}
+
+@keyframes likeEyes {
+  0% {transform: translateY(0);}
+  100% {
+    transform: translate(-25%, -35%);
+    transform-origin: center top;
+  }
+}
+
+#pekomon-container .highlight {
+  width: calc(var(--width) / (100 / 3));
+  height: calc(var(--height) / (200 / 9));
+  background-color: rgb(150, 90, 30);
+  position: absolute;
+  top: calc(var(--height) / (20 / 11));
+  border-radius: 10% 10% 50% 50% / 10% 10% 50% 50%;
+  animation: idleHighlights 8s infinite;
+}
+
+#pekomon-container .highlight.like {
+  animation: likeHighlights 1s forwards;
+}
+
+#pekomon-container .right-eye-highlight {
+  left: calc(var(--width) / 2 - var(--width) / 8 + var(--width) / 200);
+}
+
+#pekomon-container .left-eye-highlight {
+  left: calc(var(--width) / 2 + var(--width) / 8 - var(--width) / 25 + var(--width) / 200);
+}
+
+@keyframes idleHighlights {
+  0% {transform: translateY(0);}
+  10% {
+    transform: translateY(-22.22%);
+    transform-origin: center top;
+  }
+  22% {transform: translateY(0);}
+  25% {transform: translateY(0);}
+  35% {
+    transform: translateY(-22.22%);
+    transform-origin: center top;
+  }
+  47% {transform: translateY(0);}
+  50% {transform: translateY(0);}
+  60% {
+    transform: translateY(-22.22%);
+    transform-origin: center top;
+  }
+  72% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  72.1% {opacity: 0;}
+  74% {opacity: 0;}
+  74.5% {opacity: 1;}
+  75% {transform: translateY(0);}
+  85% {
+    transform: translateY(-22.22%);
+    transform-origin: center top;
+  }
+  97% {transform: translateY(0);}
+}
+
+@keyframes likeHighlights {
+  0% {transform: translateY(0);}
+  100% {
+    transform: translate(-25%, -67.22%);
+    transform-origin: center top;
+  }
+}
+
+#pekomon-container .mouth {
+  width: calc(var(--width) / 5);
+  height: calc(var(--height) / 20);
+  border-bottom: 2px solid black;
+  position: absolute;
+  top: calc(var(--height) / 1.6);
+  left: calc(var(--width) / 2.5);
+  border-radius: 50% / 0 0 100% 100%;
+  animation: idleMouth 2s infinite;
+}
+
+#pekomon-container .mouth.like {
+  height: calc(var(--height) / 80);
+  width: calc(var(--width) / 5.18);
+  background-color: pink;
+  border: 1.5px solid black;
+  animation: likeMouth 1s forwards !important;
+}
+
+#pekomon-container .mouth2, #pekomon-container .mouth3, #pekomon-container .mouth4 {
+  display: none;
+}
+
+#pekomon-container .mouth2.like {
+  display: block;
+  width: calc(var(--width) / 5);
+  height: calc(var(--height) / 15.384);
+  border-bottom: 1.5px solid black;
+  position: absolute;
+  top: calc(var(--height) / (5 / 3));
+  left: calc(var(--width) / 2.5);
+  border-radius: 20% 20% 50% 50%;
+  animation: likeMouth2 1s forwards !important;
+  background-color: white;
+}
+
+#pekomon-container .mouth3.like, #pekomon-container .mouth4.like {
+  display: block;
+  background-color: white;
+  width: calc(var(--width) / 40);
+  height: calc(var(--width) / 40);
+  position: absolute;
+  border-radius: 50%;
+  top: calc(var(--height) / 1.639);
+}
+
+#pekomon-container .mouth3.like {
+  left: calc(var(--width) / 2.631);
+  animation: likeMouth3 1s forwards !important;
+}
+
+#pekomon-container .mouth4.like {
+  left: calc(var(--width) / 1.678);
+  animation: likeMouth4 1s forwards !important;
+}
+
+@keyframes idleMouth {
+  0% {transform: translateY(0);}
+  40% {
+    transform: translateY(-20%);
+    transform-origin: center top;
+  }
+  90% {transform: translateY(0);}
+}
+
+@keyframes likeMouth {
+  0% {
+    transform: translateY(-10%);
+    transform-origin: center top;
+  }
+  100% {
+    transform: translate(8%, -45%);
+    transform-origin: center top;
+    border-radius: 50% 50% 50% 50% / 40% 40% 50% 50%;
+    width: calc(var(--width) / 8);
+    height: calc(var(--height) / 10);
+  }
+}
+
+@keyframes likeMouth2 {
+  0% {transform: translateY(0);}
+  100% {
+    transform: translate(0, -65%);
+    width: calc(var(--width) / (20 / 3));
+  }
+}
+
+@keyframes likeMouth3 {
+  0% {transform: translateX(0)}
+  10% {transform: translateX(0);}
+  100% {transform: translate(20%, -90%);}
+}
+@keyframes likeMouth4 {
+  0% {transform: translateX(0)}
+  10% {transform: translateX(0);}
+  100% {transform: translate(-228%, -98%);}
+}
+
+#pekomon-container .bubbles {
+  display: none;
+}
+
+#pekomon-container .bubble {
+  display: block;
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgb(200, 240, 255);
+}
+
+#pekomon-container .bubble1 {
+  top: 0;
+  left: 0;
+  width: calc(var(--width) / (100 / 9));
+  height: calc(var(--width) / (100 / 9));
+
+}
+
+#pekomon-container .bubble2 {
+  top: calc(var(--height) / 10);
+  left: calc(var(--width) / 20);
+  width: calc(var(--width) / 20);
+  height: calc(var(--height) / 20);
+}
+
+@keyframes bubble1 {
+  0% {transform : translate(0, 0)}
+  50% {opacity: 1;}
+  100% {
+    opacity: 0;
+    transform : translate(-20%, -200%) rotate(20deg);
+  }
+}
+
+#pekomon-container .hearts {
+  display: none;
+}
+
+#pekomon-container .hearts.like {
+  display: block;
+  position: absolute;
+  top: calc(var(--height) / (10 / 3));
+  left: calc(var(--width) / 2);
+  width: calc(var(--width) / 4);
+  height: calc(var(--height) / (20 / 3));
+  opacity: 0;
+  animation: hearts1 3s 0.5s infinite !important
+}
+
+#pekomon-container .heart {
+  position: absolute;
+}
+
+#pekomon-container .heart::before,
+#pekomon-container .heart::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--width) / 8);
+  height: calc(var(--height) / 5);
+  background: rgb(255, 150, 150);
+  border-radius: 50% 50% 0 0;
+
+}
+#pekomon-container .heart::before {
+  top: 0;
+  left: calc(var(--width) / (20 / 3));
+  transform: rotate(-45deg);
+  transform-origin: bottom right;
+}
+#pekomon-container .heart::after {
+  top: 0;
+  left: calc(var(--width) / 10);
+  transform: rotate(45deg);
+  transform-origin: bottom left;
+}
+
+#pekomon-container .heart1 {
+  top: 0;
+  left: calc(var(--width) / 40);
+  width: calc(var(--width) / (100 / 9));
+  height: calc(var(--height) / (100 / 9));
+  transform: scale(0.4, 0.4);
+}
+
+#pekomon-container .heart2 {
+  top: calc(var(--height) / 10);
+  left: 0;
+  width: calc(var(--width) / (40 / 3));
+  height: calc(var(--height) / (40 / 3));
+  transform: scale(0.3, 0.3);
+}
+
+@keyframes hearts1 {
+  0% {transform : translate(0, 0)}
+  50% {opacity: 1;}
+  100% {
+    opacity: 0;
+    transform : translate(30%, -200%);
+    transform-origin: bottom left;
+  }
+}
+
+#pekomon-container .touch {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
