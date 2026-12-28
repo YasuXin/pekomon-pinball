@@ -109,7 +109,7 @@ import {
   playHyunSe2, playHyunSe3, playSelectSe
 } from "./audio.js";
 
-const base_url = 'http://localhost:8080'
+const base_url = import.meta.env.VITE_API_URL
 const cookieKey = '__jisaku_games_access_token'
 const maxAge = 1800
 
