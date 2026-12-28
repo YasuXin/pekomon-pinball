@@ -110,6 +110,7 @@ import {
 } from "./audio.js";
 
 const base_url = import.meta.env.VITE_API_URL
+console.log('base_url : ' + base_url)
 const cookieKey = '__jisaku_games_access_token'
 const maxAge = 1800
 
