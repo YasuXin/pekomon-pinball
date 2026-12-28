@@ -113,7 +113,7 @@ const base_url = import.meta.env.VITE_API_URL
 
 const cookieKey = '__jisaku_games_access_token'
 const maxAge = 1800
-console.log(import.meta.env.VITE_API_URL)
+
 const myAccount = new Map()
 
 historyCloseButtonEl.addEventListener('pointerdown', () => {
