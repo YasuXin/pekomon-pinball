@@ -123,3 +123,6 @@ export const pekomonReloadButtonEl = document.getElementById('pekomon-reload-but
 export const targetButtonOrange = document.getElementById('target-button-orange')
 export const targetButtonRed = document.getElementById('target-button-red')
 export const targetButtonGray = document.getElementById('target-button-gray')
+
+export const internalServerErrorEl = document.getElementById('internal-server-error-background')
+export const internalServerErrorButtonEl = document.getElementById('internal-server-error-button')

@@ -99,7 +99,7 @@ import {
   cameraButtonParentEl,
   resultBackTitleEl,
   scoreTextEl,
-  lifeTextEl
+  lifeTextEl, internalServerErrorEl, internalServerErrorButtonEl
 } from "./elements.js"
 import {
   playAttackSe1, playAttackSe3,
@@ -182,6 +182,10 @@ deleteAccountCloseButtonEl.addEventListener('pointerdown', (e) => {
   e.preventDefault();
   authBackgroundEl.classList.add('_hidden')
   deleteAccountContainerEl.classList.add('_hidden')
+})
+
+internalServerErrorButtonEl.addEventListener('pointerdown', () => {
+  internalServerErrorEl.classList.add('_hidden')
 })
 
 // サインアップバリデーション
@@ -337,6 +341,9 @@ const throwConsoleError = (e) => {
     console.error('METHOD NOT ALLOWED : ' + e)
   } else if (e.status === 409) {
     console.error('CONFLICT : ' + e)
+  } else if (e.status === 500) {
+    console.error('INTERNAL SERVER ERROR : ' + e)
+    internalServerErrorEl.classList.remove('_hidden')
   } else {
     console.error(e)
   }
@@ -472,6 +479,13 @@ const signupSubmit = async (e) => {
     loadingBackgroundEl.classList.add('_hidden')
     signupNameInputEl.value = ''
     signupPasswordInputEl.value = ''
+
+    signupSubmitButtonEl.disabled = false
+    signupSubmitButtonEl.classList.true('_disabled')
+
+    await getMyRankings()
+    createHistoryDom()
+
   } else {
     if (res.status === 400) signup400ErrorEl.classList.remove('_hidden')
     else if (res.status === 409) signup409ErrorEl.classList.remove('_hidden')
@@ -505,6 +519,13 @@ const loginSubmit = async (e) => {
     loadingBackgroundEl.classList.add('_hidden')
     loginNameInputEl.value = ''
     loginPasswordInputEl.value = ''
+
+    loginSubmitButtonEl.disabled = false
+    loginSubmitButtonEl.classList.remove('_disabled')
+
+    await getMyRankings()
+    createHistoryDom()
+
   } else {
     if (res.status === 400) login400ErrorEl.classList.remove('_hidden')
     else loginErrorEl.classList.remove('_hidden')
@@ -541,6 +562,13 @@ const updateNameSubmit = async (e) => {
     authBackgroundEl.classList.add('_hidden')
     updateNameContainerEl.classList.add('_hidden')
     updateNameInputEl.value = ''
+
+    updateNameSubmitButtonEl.disabled = false
+    updateNameSubmitButtonEl.classList.remove('_disabled')
+
+    await getMyRankings()
+    createHistoryDom()
+
   } else {
     if (res.status === 400) updateName400ErrorEl.classList.remove('_hidden')
     else if (res.status === 409) updateName409ErrorEl.classList.remove('_hidden')
@@ -578,6 +606,10 @@ const updatePasswordSubmit = async (e) => {
     updatePasswordContainerEl.classList.add('_hidden')
     updateOldPasswordInputEl.value = ''
     updateNewPasswordInputEl.value = ''
+
+    await getMyRankings()
+    createHistoryDom()
+
   } else {
     if (res.status === 400) updatePassword400ErrorEl.classList.remove('_hidden')
     else updatePasswordErrorEl.classList.remove('_hidden')
@@ -610,6 +642,13 @@ const deleteHistorySubmit = async (e) => {
     loadingBackgroundEl.classList.add('_hidden')
     authBackgroundEl.classList.add('_hidden')
     deleteHistoryContainerEl.classList.add('_hidden')
+
+    deleteHistorySubmitButtonEl.disabled = false
+    deleteHistorySubmitButtonEl.classList.remove('_disabled')
+
+    await getMyRankings()
+    createHistoryDom()
+
   } else {
     deleteHistoryErrorEl.classList.remove('_hidden')
     loadingBackgroundEl.classList.add('_hidden')
@@ -633,11 +672,17 @@ const deleteAccountSubmit = async (e) => {
   if (res.ok) {
     myAccount.delete('token')
     myAccount.delete('user')
+    myAccount.delete('myRankings')
     await setUser()
+    createHistoryDom()
     historyContainerEl.classList.add('_hidden')
     loadingBackgroundEl.classList.add('_hidden')
     authBackgroundEl.classList.add('_hidden')
     deleteAccountContainerEl.classList.add('_hidden')
+
+    deleteAccountSubmitButtonEl.disabled = false
+    deleteAccountSubmitButtonEl.classList.remove('_disabled')
+
   } else {
     deleteAccountErrorEl.classList.remove('_hidden')
     loadingBackgroundEl.classList.add('_hidden')
@@ -668,9 +713,11 @@ const logout = async () => {
     resetAuthForm()
     myAccount.delete('token')
     myAccount.delete('user')
+    myAccount.delete('myRankings')
     document.cookie = `${cookieKey}=; path=/; max-age=0;`
 
     await setUser()
+    createHistoryDom()
   }
 }
 logoutButtonEl.addEventListener('pointerdown', logout)
@@ -681,10 +728,23 @@ const getCurrentUser = async () => {
   myAccount.set('user', res)
 }
 
+const getMyRankings = async () => {
+  const res = await getWithAuth('/pinball/ranking')
+
+  if (res.ok) {
+    const res_json = await res.json()
+    myAccount.set('myRankings', res_json.rankings)
+  }
+
+}
+
 const refreshIfAccessCookieNotExists = async () => {
   if (!isAccessCookieExist()) {
     console.log('refresh_token')
     await refresh_token()
+
+    await getMyRankings()
+    createHistoryDom()
   }
 }
 
@@ -799,9 +859,10 @@ const createDateTimeStrFromRow = (d) => {
   return dateArr[0] + '/' + dateArr[1] + '/' + dateArr[2] + '　' + timeArr[0] + ':' + timeArr[1]
 }
 
-const createHistoryDom = (user) => {
+const createHistoryDom = () => {
 
-  const rankings = user.rankings
+  const rankings = myAccount.get('myRankings')
+  if (!rankings) return
 
   difficultTBodyEl.innerHTML = ''
   easyTBodyEl.innerHTML = ''
@@ -917,9 +978,6 @@ const setUser = async () => {
       const el = userNameEls[i]
       el.innerHTML = user.name + '<span class="_user_at_mark">@</span><span class="_user_token">' + user.token + '</span>'
     }
-
-    createHistoryDom(user)
-
   } else {
     authBoxEl.classList.add('_hidden')
     authFreeBoxEl.classList.remove('_hidden')
@@ -942,6 +1000,8 @@ const initUser = async () => {
     await getCurrentUser()
   }
   await setUser()
+  await getMyRankings()
+  createHistoryDom()
 }
 
 await initUser()
@@ -1114,19 +1174,6 @@ let goalArrowObjects = []
 
 // Light
 const createLights = () => {
-  /*const mainLight = new THREE.DirectionalLight(0xffffff, 3)
-  mainLight.shadow.camera.top = 50
-  mainLight.shadow.camera.bottom = -50
-  mainLight.shadow.camera.left = -50
-  mainLight.shadow.camera.right = 50
-  mainLight.shadow.camera.near = 0.01
-  mainLight.shadow.camera.far = 30
-  mainLight.position.set(0, 400, 300)
-
-  mainLight.castShadow = true
-
-  scene.add(mainLight)
-*/
   const HemisphereLight = new THREE.HemisphereLight(0xffffff, 0xffffff,0.5)
   HemisphereLight.position.set(0, -50, 0)
   scene.add(HemisphereLight)
