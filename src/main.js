@@ -733,7 +733,7 @@ const getMyRankings = async () => {
 
   if (res.ok) {
     const res_json = await res.json()
-    myAccount.set('myRankings', res_json.rankings)
+    myAccount.set('myRankings', res_json)
   }
 
 }
