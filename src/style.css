@@ -1364,6 +1364,7 @@ button._disabled:hover {
     margin-left: 0;
     margin-right: 0;
     width: 100%;
+    margin-top: 36px;
   }
 
   ._history_box {
