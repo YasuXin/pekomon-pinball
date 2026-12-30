@@ -481,7 +481,7 @@ const signupSubmit = async (e) => {
     signupPasswordInputEl.value = ''
 
     signupSubmitButtonEl.disabled = false
-    signupSubmitButtonEl.classList.true('_disabled')
+    signupSubmitButtonEl.classList.remove('_disabled')
 
     await getMyRankings()
     createHistoryDom()
@@ -554,10 +554,6 @@ const updateNameSubmit = async (e) => {
     const res_json = await res.json()
     myAccount.set('user', res_json)
     await setUser()
-    if (isSubmittedFromResult && score > 0) {
-      isSubmittedFromResult = false
-      await createPinballMyRankingAndTop10()
-    }
     loadingBackgroundEl.classList.add('_hidden')
     authBackgroundEl.classList.add('_hidden')
     updateNameContainerEl.classList.add('_hidden')
@@ -597,10 +593,6 @@ const updatePasswordSubmit = async (e) => {
     const res_json = await res.json()
     myAccount.set('user', res_json)
     await setUser()
-    if (isSubmittedFromResult && score > 0) {
-      isSubmittedFromResult = false
-      await createPinballMyRankingAndTop10()
-    }
     loadingBackgroundEl.classList.add('_hidden')
     authBackgroundEl.classList.add('_hidden')
     updatePasswordContainerEl.classList.add('_hidden')
@@ -635,10 +627,6 @@ const deleteHistorySubmit = async (e) => {
     const res_json = await res.json()
     myAccount.set('user', res_json)
     await setUser()
-    if (isSubmittedFromResult && score > 0) {
-      isSubmittedFromResult = false
-      await createPinballMyRankingAndTop10()
-    }
     loadingBackgroundEl.classList.add('_hidden')
     authBackgroundEl.classList.add('_hidden')
     deleteHistoryContainerEl.classList.add('_hidden')
