@@ -647,7 +647,7 @@ img#pekomon-life-img {
 
 #history-box {
   width: calc(100% - 10vw);
-  margin: 30px 5vw;
+  margin: 48px 5vw;
   display: flex;
   justify-content: center;
   align-items: center;
