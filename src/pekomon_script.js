@@ -26,11 +26,11 @@ fukidashiEl.addEventListener('mouseout', () => {
   }
 })
 
-fukidashiEl.addEventListener('click', () => {
+fukidashiEl.addEventListener('pointerdown', () => {
   guideContainerEl.classList.remove('_hidden')
 })
 
-containerEl.addEventListener('click', () => {
+containerEl.addEventListener('pointerdown', () => {
   guideContainerEl.classList.remove('_hidden')
 })
 for (let i = 0; i < touchEls.length; i++) {
@@ -56,6 +56,6 @@ for (let i = 0; i < touchEls.length; i++) {
   })
 }
 
-guideCloseButtonEl.addEventListener('click', () => {
+guideCloseButtonEl.addEventListener('pointerdown', () => {
   guideContainerEl.classList.add('_hidden')
 })

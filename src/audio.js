@@ -16,7 +16,7 @@ export const playBgm = async () => {
   else bgm = await loadAudio('musics/bgm3.mp3')
   if (!bgm.buffer) return
   const gainNode = bgm.context.createGain()
-  gainNode.gain.value = 0.8
+  gainNode.gain.value = 0.6
   const source = bgm.context.createBufferSource()
   source.buffer = bgm.buffer
   source.connect(gainNode)
