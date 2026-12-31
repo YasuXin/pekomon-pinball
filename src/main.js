@@ -696,6 +696,7 @@ const refresh_token = async () => {
 // ログアウト
 const logout = async () => {
 
+  loadingBackgroundEl.classList.remove('_hidden')
   await refreshIfAccessCookieNotExists()
 
   const res = await postWithAuth('/auth/logout')
@@ -709,6 +710,11 @@ const logout = async () => {
 
     await setUser()
     createHistoryDom()
+
+    loadingBackgroundEl.classList.add('_hidden')
+  } else {
+    internalServerErrorEl.classList.remove('_hidden')
+    loadingBackgroundEl.classList.add('_hidden')
   }
 }
 logoutButtonEl.addEventListener('pointerdown', logout)
