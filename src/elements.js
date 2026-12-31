@@ -126,3 +126,4 @@ export const targetButtonGray = document.getElementById('target-button-gray')
 
 export const internalServerErrorEl = document.getElementById('internal-server-error-background')
 export const internalServerErrorButtonEl = document.getElementById('internal-server-error-button')
+export const serverRefusedErrorEl = document.getElementById('server-refused-error-background')

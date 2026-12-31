@@ -1001,7 +1001,7 @@ button._disabled:hover {
   cursor: default;
 }
 
-#internal-server-error-background {
+#internal-server-error-background, #server-refused-error-background {
   position: fixed;
   top: 0;
   left: 0;
@@ -1013,7 +1013,7 @@ button._disabled:hover {
   align-items: center;
 }
 
-#internal-server-error {
+#internal-server-error, #server-refused-error {
   width: 50vw;
   max-width: 50vw;
   height: 50vh;
@@ -1024,6 +1024,7 @@ button._disabled:hover {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  padding: 30px;
 }
 
 @media (max-width: 1024px) {

@@ -99,7 +99,7 @@ import {
   cameraButtonParentEl,
   resultBackTitleEl,
   scoreTextEl,
-  lifeTextEl, internalServerErrorEl, internalServerErrorButtonEl
+  lifeTextEl, internalServerErrorEl, internalServerErrorButtonEl, serverRefusedErrorEl
 } from "./elements.js"
 import {
   playAttackSe1, playAttackSe3,
@@ -344,6 +344,9 @@ const throwConsoleError = (e) => {
   } else if (e.status === 500) {
     console.error('INTERNAL SERVER ERROR : ' + e)
     internalServerErrorEl.classList.remove('_hidden')
+  } else if (e instanceof TypeError) {
+    console.error('NETWORK ERROR : ' + e)
+    serverRefusedErrorEl.classList.remove('_hidden')
   } else {
     console.error(e)
   }
